@@ -102,11 +102,14 @@ module.exports = async (req, res) => {
         ${texto}
         <p class="acoes-atividade">
           ${encerrada ? `<span class="btn btn-ghost" aria-disabled="true">Inscrições encerradas</span>`
-                      : `<a class="btn btn-green" href="${PAINEL}/eventos">Quero participar</a>`}
+                      : `<a class="btn btn-green" href="${PAINEL}/eventos?atividade=${esc(e.id)}">Quero participar</a>`}
           <a class="btn btn-ghost" href="${zap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
         </p>
-        <p><small>A inscrição é feita no painel do sócio, com o seu e-mail e senha.
-        Ainda não é sócio? <a href="/como-participar/">Veja como participar</a>.</small></p>
+        <p><small>A inscrição é feita no painel do CNM, com o seu e-mail e senha.
+        ${e.apenas_socios
+          ? `Ainda não é sócio? <a href="/como-participar/">Veja como participar</a>.`
+          : `Esta atividade é aberta também a quem ainda não é sócio: <a href="${PAINEL}/cadastro">crie seu acesso gratuito</a>
+             e depois clique em "Quero participar". <a href="/como-participar/">Saiba como se associar</a>.`}</small></p>
         <style>
           .capa-atividade{margin:0 0 1.5rem}
           .capa-atividade img{display:block;width:100%;max-width:640px;height:auto;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
