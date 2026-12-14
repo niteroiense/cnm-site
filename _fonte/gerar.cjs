@@ -792,7 +792,7 @@ function atualizarHome() {
   const faixa = AVISO ? `  <section class="aviso-faixa"${AVISO.ate ? ` data-ate="${esc(AVISO.ate)}"` : ""}>
     <div class="wrap">
       <div class="aviso-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-      <div class="aviso-txt"><p class="eyebrow">${esc(AVISO.rotulo)}</p><h2>${esc(AVISO.titulo)}</h2>${AVISO.texto ? `<p>${esc(AVISO.texto)}</p>` : ""}</div>
+      <div class="aviso-txt"><p class="eyebrow">${esc(AVISO.rotulo)}</p><h2>${hrefOk ? `<a href="${esc(hrefOk)}">${esc(AVISO.titulo)}</a>` : esc(AVISO.titulo)}</h2>${AVISO.texto ? `<p>${esc(AVISO.texto)}</p>` : ""}</div>
       ${hrefOk ? `<a class="btn btn-white" href="${esc(hrefOk)}">${esc(AVISO.botao || "Saiba mais")} →</a>` : ""}
     </div>
     ${/^\d{4}-\d{2}-\d{2}$/.test(AVISO.ate || "") ? `<script>(function(s){var f=document.currentScript.parentNode;var h=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});if(h>s)f.remove();})("${AVISO.ate}");</script>` : ""}

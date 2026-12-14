@@ -392,7 +392,10 @@ ul.arquivo .tag{flex:none;font-size:.72rem;font-weight:700;color:var(--ink-soft)
 .aviso-faixa .aviso-ic svg{width:26px;height:26px;}
 .aviso-faixa .aviso-txt{flex:1;min-width:0;}
 .aviso-faixa h2{font-size:clamp(1.15rem,2.2vw,1.45rem);margin-top:4px;}
-.aviso-faixa .aviso-txt p:not(.eyebrow){margin-top:6px;color:var(--ink-soft);font-size:.95rem;max-width:80ch;}
+.aviso-faixa .aviso-txt p:not(.eyebrow){margin-top:6px;color:var(--ink-soft);font-size:.95rem;max-width:80ch;white-space:pre-line;}
+.aviso-faixa h2 a{color:inherit;text-decoration:none;}
+.aviso-faixa h2 a:hover{text-decoration:underline;}
+@media (max-width:640px){.aviso-faixa .wrap{flex-wrap:wrap;}.aviso-faixa .btn-white{width:100%;justify-content:center;}}
 .aviso-faixa .btn-white{flex:none;background:var(--navy-700);color:#fff;}
 .aviso-faixa .btn-white:hover{background:var(--navy-900);}
 @media (max-width:760px){.aviso-faixa .wrap{flex-direction:column;align-items:flex-start;gap:14px;} .aviso-faixa .aviso-ic{display:none;}}
